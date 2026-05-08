@@ -1,0 +1,339 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+body {
+    background: linear-gradient(145deg, #e8edf5 0%, #d9e0e8 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+}
+
+/* main container */
+.mail-app {
+    width: 1400px;
+    max-width: 98vw;
+    height: 92vh;
+    background: rgba(255, 255, 255, 0.98);
+    border-radius: 32px;
+    box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.35);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+/* Logo + header bar */
+.app-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 24px;
+    background: white;
+    border-bottom: 1px solid #f0f2f6;
+}
+
+.logo-l {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, #ff3b6f, #ff8c9e, #ffb3c6);
+    border-radius: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-weight: 800;
+    color: white;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    box-shadow: 0 4px 10px rgba(255, 59, 111, 0.3);
+}
+
+.app-title {
+    font-weight: 700;
+    font-size: 1.5rem;
+    background: linear-gradient(135deg, #1f2b3c, #2c3e50);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* main layout */
+.mail-layout {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+/* sidebar */
+.sidebar {
+    width: 260px;
+    background: #fafcff;
+    border-right: 1px solid #e9edf2;
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.user-greeting {
+    background: #eff3fe;
+    border-radius: 60px;
+    padding: 12px;
+    text-align: center;
+    font-weight: 600;
+    color: #1f3a5f;
+    word-break: break-word;
+}
+
+.nav-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: transparent;
+    border: none;
+    padding: 12px 18px;
+    width: 100%;
+    border-radius: 40px;
+    font-weight: 500;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.2s;
+    color: #2c3e50;
+}
+
+.nav-btn.active {
+    background: white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    color: #e6396e;
+    border-left: 3px solid #ff6b8b;
+    font-weight: 600;
+}
+
+.logout-btn {
+    margin-top: auto;
+    background: #fef2f2;
+    color: #b91c1c;
+}
+
+/* main panel */
+.main-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #ffffff;
+}
+
+.toolbar {
+    padding: 16px 28px;
+    border-bottom: 1px solid #edf2f7;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+}
+
+.folder-title {
+    font-size: 1.7rem;
+    font-weight: 700;
+    background: linear-gradient(145deg, #1e293b, #334155);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.compose-btn {
+    background: #ff5e8b;
+    border: none;
+    border-radius: 40px;
+    padding: 8px 28px;
+    color: white;
+    font-weight: 600;
+    transition: 0.2s;
+    cursor: pointer;
+}
+
+.content-area {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px 28px;
+}
+
+/* message cards */
+.msg-card {
+    background: #ffffff;
+    border: 1px solid #eef2f8;
+    border-radius: 28px;
+    padding: 16px 20px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    transition: 0.1s;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.msg-card:hover {
+    border-color: #ffb7ca;
+    background: #fffbfd;
+    transform: translateY(-1px);
+}
+
+.msg-info {
+    flex: 1;
+}
+
+.msg-subject {
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 6px;
+}
+
+.msg-meta {
+    display: flex;
+    gap: 20px;
+    font-size: 0.7rem;
+    color: #5f7d9c;
+    flex-wrap: wrap;
+}
+
+.delete-msg-icon {
+    background: #fee2e2;
+    border: none;
+    border-radius: 40px;
+    padding: 6px 14px;
+    cursor: pointer;
+    color: #b91c1c;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+/* compose / detail */
+.rich-editor-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+    background: #f8fafc;
+    padding: 12px;
+    border-radius: 48px;
+    align-items: center;
+}
+
+.rich-btn {
+    background: white;
+    border: 1px solid #ddd;
+    padding: 6px 12px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+input, textarea, .rich-editor {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 28px;
+    font-size: 0.95rem;
+}
+
+.rich-editor {
+    min-height: 140px;
+    background: white;
+    overflow-y: auto;
+    outline: none;
+}
+
+.attachments-area {
+    margin: 12px 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.attach-tag {
+    background: #f1f5f9;
+    border-radius: 32px;
+    padding: 6px 14px;
+    font-size: 0.8rem;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.form-field {
+    margin-bottom: 20px;
+}
+
+label {
+    font-weight: 600;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.flex-btns {
+    display: flex;
+    gap: 14px;
+    margin-top: 20px;
+}
+
+.btn {
+    border: none;
+    padding: 10px 20px;
+    border-radius: 40px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background: #ff5e8b;
+    color: white;
+}
+
+.btn-outline {
+    background: #f1f5f9;
+    color: #1f2937;
+}
+
+.danger {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.message-body {
+    background: #f9fbfe;
+    padding: 20px;
+    border-radius: 28px;
+    margin: 16px 0;
+}
+
+/* login screen */
+.login-screen {
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(255, 248, 250, 0.96);
+}
+
+.login-card {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 56px;
+    width: 420px;
+    text-align: center;
+}
+
+.login-input {
+    width: 100%;
+    margin: 12px 0;
+    padding: 14px 18px;
+    border-radius: 60px;
+    border: 1px solid #e2e8f0;
+}
